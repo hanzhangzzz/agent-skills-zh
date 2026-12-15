@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box} body{margin:0;background:#F5F0E6;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;color:#2B2622}
+.card{width:1200px;height:675px;padding:44px 52px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.top{display:flex;align-items:baseline;gap:18px;margin-bottom:8px}
+.name{font:700 40px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#5D4037}
+.tag{font-size:16px;color:#fff;background:#5D4037;border-radius:999px;padding:5px 14px}
+.one{font-size:22px;color:#6B5E52;margin:4px 0 22px}
+.grid{display:grid;grid-template-columns:5fr 7fr;gap:22px;flex:1;min-height:0}
+.pane{background:#fff;border:2px solid #5D4037;border-radius:18px;padding:18px 22px;box-shadow:0 6px 0 rgba(93,64,55,.12);display:flex;flex-direction:column;min-height:0}
+.pane h4{margin:0 0 10px;font-size:15px;letter-spacing:.12em;color:#8C7B6E;text-transform:uppercase}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#2B2622;overflow:hidden}
+.pane.in pre{font-size:20px;line-height:1.6}
+.hl{color:#2F6FB3;font-weight:700}
+.ok{color:#2E7D32}.warn{color:#C62828}
+.foot{position:absolute;right:52px;bottom:26px;font-size:15px;color:#9A8B7E}
+.arrow{position:absolute;left:calc(5fr);}
+.src{font-size:13px;color:#9A8B7E;margin-top:auto;padding-top:8px}
+</style>
+<div class="card">
+  <div class="top"><span class="name">x-post</span><span class="tag">发布 → X</span></div>
+  <div class="one">用本机 Chrome 已登录的 X 账号发帖或线程（主帖可配图）：先预览截图给人审，再 --post 发布并回帖页核对段数与配图</div>
+  <div class="grid">
+    <div class="pane in"><h4>输入 · 触发</h4><pre>posts.md：
+主帖正文
+image: ./card.png
+---
+第一条回复
+---
+第二条回复
+
+node scripts/x_post.mjs --file posts.md          # 预览
+node scripts/x_post.mjs --file posts.md --post   # 发布</pre></div>
+    <div class="pane"><h4>输出</h4><pre>x-post-out/
+├── dry-run.png      预览截图，人审后再发
+├── posted.png       发布后帖子页截图
+└── result.json
+    {&quot;url&quot;:&quot;https://x.com/&lt;handle&gt;/status/&lt;id&gt;&quot;,
+     &quot;verified&quot;:{&quot;posts&quot;:4,&quot;image&quot;:true}}
+
+登录态：解密 Chrome profile 的 X cookie 注入 agent-browser，
+临时文件用完即删；不用 X API</pre><div class="src">输出结构来自 x-post/SKILL.md（macOS；需 agent-browser、sqlite3）</div></div>
+  </div>
+  <div class="foot">agent-skills-zh · 流程与输出格式说明，非运行截图</div>
+</div>
