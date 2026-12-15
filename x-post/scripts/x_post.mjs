@@ -15,10 +15,11 @@ const USAGE = `Usage:
   x_post.mjs --check-login [--profile Default]
 
 --file     Markdown-ish file: posts separated by a line that is exactly "---".
-           Inside a post, a line "image: <path>" (relative to the file) attaches
-           an image; up to 4 per post. Images are only supported on the first post.
+           Inside a post, a line "image: <path>" or "video: <path>" (relative to the
+           file) attaches media; up to 4 per post, photos and videos can be mixed.
+           Media is only supported on the first post.
 --text     Single post text (use --file for threads).
---image    Attach image(s) to the first post (repeatable, max 4).
+--image    Attach image or video file(s) to the first post (repeatable, max 4).
 --profile  Chrome profile directory name (Default, "Profile 1", ...). Default: Default.
 --session  agent-browser session name. Default: x-post.
 --out      Directory for screenshots and result.json. Default: ./x-post-out.
@@ -55,7 +56,7 @@ export function parsePostsFile(text, baseDir) {
     const images = [];
     const kept = [];
     for (const line of lines) {
-      const m = line.match(/^image:\s*(.+)$/);
+      const m = line.match(/^(?:image|video):\s*(.+)$/);
       if (m) images.push(path.resolve(baseDir, m[1].trim()));
       else kept.push(line);
     }
@@ -153,9 +154,9 @@ async function main() {
     if (args.images.length) posts[0].images.push(...args.images.map((p) => path.resolve(p)));
     if (posts.length === 0) throw new Error("No post text found.");
     posts.forEach((p, i) => {
-      if (i > 0 && p.images.length) throw new Error(`Images are only supported on the first post (post ${i + 1} has ${p.images.length}).`);
-      if (p.images.length > 4) throw new Error("At most 4 images per post.");
-      for (const img of p.images) if (!fs.existsSync(img)) throw new Error(`Image not found: ${img}`);
+      if (i > 0 && p.images.length) throw new Error(`Media is only supported on the first post (post ${i + 1} has ${p.images.length}).`);
+      if (p.images.length > 4) throw new Error("At most 4 media files per post.");
+      for (const img of p.images) if (!fs.existsSync(img)) throw new Error(`Media file not found: ${img}`);
       const w = weightedLength(p.text);
       if (w > 280 && !args.allowLong) throw new Error(`Post ${i + 1} is ${w} weighted characters (> 280). Shorten it or pass --allow-long on a Premium account.`);
     });
@@ -189,17 +190,25 @@ async function main() {
       b.run(["keyboard", "inserttext", posts[i].text]);
       await sleep(600);
     }
-    const check = b.evalJson(`(() => {
+    // Videos keep the post button disabled until X finishes processing them, so poll.
+    const expectedImages = posts[0].images.length;
+    const readComposer = () => b.evalJson(`(() => {
       const root = document.querySelector('div[role="dialog"]') || document;
       const areas = Array.from(root.querySelectorAll('div[data-testid^="tweetTextarea_"]')).filter(e => /^tweetTextarea_\\d+$/.test(e.dataset.testid));
       const btn = root.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]');
-      return { inDialog: root !== document, texts: areas.map(e => e.innerText), images: root.querySelectorAll('div[data-testid="attachments"] img').length, button: btn ? btn.innerText : null, disabled: btn ? btn.disabled : null };
+      const att = root.querySelector('div[data-testid="attachments"]');
+      const media = att ? att.querySelectorAll('img').length + att.querySelectorAll('video').length : 0;
+      return { inDialog: root !== document, texts: areas.map(e => e.innerText), images: media, button: btn ? btn.innerText : null, disabled: btn ? btn.disabled : null };
     })()`);
-    const expectedImages = posts[0].images.length;
+    let check = readComposer();
+    for (let waited = 0; waited < 300000 && (check.images !== expectedImages || !check.button || check.disabled); waited += 3000) {
+      await sleep(3000);
+      check = readComposer();
+    }
     const problems = [];
     if (check.texts.length !== posts.length) problems.push(`composer has ${check.texts.length} posts, expected ${posts.length}`);
     posts.forEach((p, i) => { if ((check.texts[i] || "").trim() !== p.text.trim()) problems.push(`post ${i + 1} text differs from input`); });
-    if (check.images !== expectedImages) problems.push(`composer shows ${check.images} images, expected ${expectedImages}`);
+    if (check.images !== expectedImages) problems.push(`composer shows ${check.images} media, expected ${expectedImages}`);
     if (!check.button || check.disabled) problems.push("post button missing or disabled (over limit or still uploading)");
     const shot = path.join(out, args.post ? "before-post.png" : "dry-run.png");
     b.quiet(["screenshot", shot]);
@@ -226,10 +235,10 @@ async function main() {
     const url = `https://x.com${found.url}`;
     b.run(["open", url]);
     await sleep(5000);
-    const verify = b.evalJson(`({ own: Array.from(document.querySelectorAll('article')).filter(a => a.querySelector('a[href="/${account}"]')).length, image: !!document.querySelector('article div[data-testid="tweetPhoto"] img') })`);
+    const verify = b.evalJson(`({ own: Array.from(document.querySelectorAll('article')).filter(a => a.querySelector('a[href="/${account}"]')).length, image: (() => { const a = document.querySelector('article'); if (!a) return 0; const photos = a.querySelectorAll('div[data-testid="tweetPhoto"]'); const videos = Array.from(a.querySelectorAll('div[data-testid="videoPlayer"]')).filter(v => !v.closest('div[data-testid="tweetPhoto"]')); return photos.length + videos.length; })() })`);
     const after = path.join(out, "posted.png");
     b.quiet(["screenshot", after]);
-    const result = { mode: "posted", account, url, verified: { posts: verify.own, expectedPosts: posts.length, image: verify.image, expectedImage: expectedImages > 0 }, screenshot: after };
+    const result = { mode: "posted", account, url, verified: { posts: verify.own, expectedPosts: posts.length, media: verify.image, expectedMedia: expectedImages }, screenshot: after };
     fs.writeFileSync(path.join(out, "result.json"), JSON.stringify(result, null, 2));
     console.log(JSON.stringify(result, null, 2));
   } finally {
