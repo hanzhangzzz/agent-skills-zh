@@ -34,10 +34,10 @@
 
 ```bash
 # Claude Code
-npx skills add Ethan-nnn/agent-skills-zh -s gpt-image2-prompt-director -a claude-code -g
+npx skills add hanzhangzzz/agent-skills-zh -s gpt-image2-prompt-director -a claude-code -g
 
 # Codex
-npx skills add Ethan-nnn/agent-skills-zh -s gpt-image2-prompt-director -a codex -g
+npx skills add hanzhangzzz/agent-skills-zh -s gpt-image2-prompt-director -a codex -g
 ```
 
 安装完成后，新开一个 Agent 会话，粘贴：
@@ -52,7 +52,7 @@ npx skills add Ethan-nnn/agent-skills-zh -s gpt-image2-prompt-director -a codex 
 
 这一步产出文本。之后如需出图，再把提示词交给你可用的图片生成工具，费用和权限由该工具决定；提示词结构检查也不等于图片质量保证。
 
-**没有生效？** 先运行 `npx skills list -g` 查看是否已安装到所选 Agent，再新开会话并明确点名技能。仍失败时，在 [Issue](https://github.com/Ethan-nnn/agent-skills-zh/issues/new) 中附 Agent 名称、安装命令和错误信息，去掉密钥与私人内容。
+**没有生效？** 先运行 `npx skills list -g` 查看是否已安装到所选 Agent，再新开会话并明确点名技能。仍失败时，在 [Issue](https://github.com/hanzhangzzz/agent-skills-zh/issues/new) 中附 Agent 名称、安装命令和错误信息，去掉密钥与私人内容。
 
 <a id="examples"></a>
 ## 可以得到什么结果？
@@ -74,13 +74,13 @@ npx skills add Ethan-nnn/agent-skills-zh -s gpt-image2-prompt-director -a codex 
 
 ```bash
 # 只列出技能，不安装
-npx skills add Ethan-nnn/agent-skills-zh --list
+npx skills add hanzhangzzz/agent-skills-zh --list
 
 # 选择技能与 Agent；默认安装到当前项目
-npx skills add Ethan-nnn/agent-skills-zh
+npx skills add hanzhangzzz/agent-skills-zh
 
 # 示例：只给 Codex 全局安装文档翻译；Claude Code 用 -a claude-code
-npx skills add Ethan-nnn/agent-skills-zh -s doc-reader -a codex -g
+npx skills add hanzhangzzz/agent-skills-zh -s doc-reader -a codex -g
 ```
 
 `-g` 表示跨项目使用；省略则安装到当前项目。更新用 `npx skills update`，它会检查已安装的技能。更多参数见 [skills CLI](https://github.com/vercel-labs/skills)。
@@ -93,7 +93,7 @@ npx skills add Ethan-nnn/agent-skills-zh -s doc-reader -a codex -g
 Claude Code 可通过插件市场安装带 hook 的插件：
 
 ```text
-/plugin marketplace add Ethan-nnn/agent-skills-zh
+/plugin marketplace add hanzhangzzz/agent-skills-zh
 /plugin install git-push-guard@agent-skills-zh
 /plugin install repo-map@agent-skills-zh
 /plugin install repo-tidy@agent-skills-zh
@@ -111,7 +111,7 @@ Claude Code 可通过插件市场安装带 hook 的插件：
 先克隆仓库并进入目录：
 
 ```bash
-git clone https://github.com/Ethan-nnn/agent-skills-zh.git
+git clone https://github.com/hanzhangzzz/agent-skills-zh.git
 cd agent-skills-zh
 ```
 
@@ -161,7 +161,7 @@ test -f ~/.claude/skills/doc-reader/SKILL.md
 
 ## 反馈与贡献
 
-使用失败、缺少场景或想贡献技能，欢迎提 [Issue](https://github.com/Ethan-nnn/agent-skills-zh/issues) / [PR](https://github.com/Ethan-nnn/agent-skills-zh/pulls)。反馈请带上使用的技能、宿主/系统、脱敏输入、预期结果与实际错误。
+使用失败、缺少场景或想贡献技能，欢迎提 [Issue](https://github.com/hanzhangzzz/agent-skills-zh/issues) / [PR](https://github.com/hanzhangzzz/agent-skills-zh/pulls)。反馈请带上使用的技能、宿主/系统、脱敏输入、预期结果与实际错误。
 
 开发规则见 [AGENTS.md](./AGENTS.md)，机器索引见 [MARKETPLACE.md](./MARKETPLACE.md)。在仓库根目录运行 `bash .github/scripts/run_behavior_tests.sh`，覆盖行为测试与市场登记校验；这些检查不替代模型质量和真实平台验证。
 

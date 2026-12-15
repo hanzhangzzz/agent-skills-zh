@@ -34,10 +34,10 @@ Run the command for your agent:
 
 ```bash
 # Claude Code
-npx skills add Ethan-nnn/agent-skills-zh -s gpt-image2-prompt-director -a claude-code -g
+npx skills add hanzhangzzz/agent-skills-zh -s gpt-image2-prompt-director -a claude-code -g
 
 # Codex
-npx skills add Ethan-nnn/agent-skills-zh -s gpt-image2-prompt-director -a codex -g
+npx skills add hanzhangzzz/agent-skills-zh -s gpt-image2-prompt-director -a codex -g
 ```
 
 Open a new agent session and paste:
@@ -53,7 +53,7 @@ Return only a complete, copyable image prompt. Do not generate an image yet.
 
 This step produces text. To make an image, use an image tool you already have access to; its permissions and pricing apply. Passing a prompt-structure check does not guarantee image quality.
 
-**Not working?** Run `npx skills list -g` to check installation for your selected agent, start a new session, and explicitly name the skill. If it still fails, [open an issue](https://github.com/Ethan-nnn/agent-skills-zh/issues/new) with the agent, installation command, and error. Remove secrets and private content.
+**Not working?** Run `npx skills list -g` to check installation for your selected agent, start a new session, and explicitly name the skill. If it still fails, [open an issue](https://github.com/hanzhangzzz/agent-skills-zh/issues/new) with the agent, installation command, and error. Remove secrets and private content.
 
 <a id="examples"></a>
 ## Example results
@@ -75,13 +75,13 @@ Original article, Chinese translation, and AI slides from an existing [Anthropic
 
 ```bash
 # Discover skills without installing
-npx skills add Ethan-nnn/agent-skills-zh --list
+npx skills add hanzhangzzz/agent-skills-zh --list
 
 # Choose skills and agents; project-level by default
-npx skills add Ethan-nnn/agent-skills-zh
+npx skills add hanzhangzzz/agent-skills-zh
 
 # Example: install doc-reader globally for Codex; use -a claude-code for Claude Code
-npx skills add Ethan-nnn/agent-skills-zh -s doc-reader -a codex -g
+npx skills add hanzhangzzz/agent-skills-zh -s doc-reader -a codex -g
 ```
 
 `-g` makes the skill available across projects; omit it for a project installation. `npx skills update` checks your installed skills for updates. See the [skills CLI](https://github.com/vercel-labs/skills) for more options.
@@ -94,7 +94,7 @@ npx skills add Ethan-nnn/agent-skills-zh -s doc-reader -a codex -g
 Claude Code can install hook integrations through the plugin marketplace:
 
 ```text
-/plugin marketplace add Ethan-nnn/agent-skills-zh
+/plugin marketplace add hanzhangzzz/agent-skills-zh
 /plugin install git-push-guard@agent-skills-zh
 /plugin install repo-map@agent-skills-zh
 /plugin install repo-tidy@agent-skills-zh
@@ -112,7 +112,7 @@ Other skills can also be installed individually with `/plugin install <skill-nam
 Clone the repository and enter it:
 
 ```bash
-git clone https://github.com/Ethan-nnn/agent-skills-zh.git
+git clone https://github.com/hanzhangzzz/agent-skills-zh.git
 cd agent-skills-zh
 ```
 
@@ -162,7 +162,7 @@ Names link directly to instructions. Dependencies below are not automatically in
 
 ## Feedback and contributing
 
-[Issues](https://github.com/Ethan-nnn/agent-skills-zh/issues) and [pull requests](https://github.com/Ethan-nnn/agent-skills-zh/pulls) are welcome. Include the skill, agent/OS, sanitized input, expected result, and actual error.
+[Issues](https://github.com/hanzhangzzz/agent-skills-zh/issues) and [pull requests](https://github.com/hanzhangzzz/agent-skills-zh/pulls) are welcome. Include the skill, agent/OS, sanitized input, expected result, and actual error.
 
 See [AGENTS.md](./AGENTS.md) for development rules and [MARKETPLACE.md](./MARKETPLACE.md) for the registry. Run `bash .github/scripts/run_behavior_tests.sh` from the repository root for behavior and marketplace checks; they do not replace model-quality or live-platform validation.
 

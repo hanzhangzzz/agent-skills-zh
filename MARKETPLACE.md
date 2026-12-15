@@ -2,8 +2,8 @@
 name: agent-skills-zh
 description: Agent Skills for Claude Code & Codex, Chinese-first — 面向中文开发者的 Agent Skills 注册表
 version: 1.2.0
-registry: https://github.com/Ethan-nnn/agent-skills-zh
-install: npx skills add Ethan-nnn/agent-skills-zh
+registry: https://github.com/hanzhangzzz/agent-skills-zh
+install: npx skills add hanzhangzzz/agent-skills-zh
 ---
 
 # agent-skills-zh Registry
@@ -25,7 +25,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["doc-reader", "translate", "translation", "english to chinese", "technical documentation", "pdf", "markdown", "slides", "imagegen", "codex", "翻译", "技术文档", "幻灯片"],
   "compatibility": "Claude Code, Codex (slides need a logged-in local Codex CLI)",
   "install_path": "doc-reader/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -41,7 +41,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["wechat", "weixin", "official account", "mp.weixin.qq.com", "article", "markdown", "download", "archive", "微信", "公众号", "文章下载"],
   "compatibility": "Claude Code, Codex",
   "install_path": "wechat-article-md-local/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -57,7 +57,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["xiaohongshu", "rednote", "小红书", "多账号", "矩阵号", "搜索", "收藏夹", "批量下载", "草稿", "Whisper"],
   "compatibility": "Codex, Claude Code; macOS/Linux",
   "install_path": "xiaohongshu/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "Apache-2.0"
 }
 ```
@@ -73,7 +73,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["Chrome", "CDP", "profile", "登录态", "agent-browser", "Playwright", "浏览器自动化"],
   "compatibility": "Claude Code, Codex (macOS)",
   "install_path": "agent-chrome/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -89,7 +89,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["X", "Twitter", "发推", "发帖", "线程", "agent-browser", "agent-chrome"],
   "compatibility": "Claude Code",
   "install_path": "x-post/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -105,7 +105,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["x", "twitter", "tweet", "x article", "download", "archive", "markdown", "batch", "推特", "推文下载", "X 文章"],
   "compatibility": "Claude Code, Codex",
   "install_path": "x-article-download/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -121,7 +121,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["wechat", "weixin", "official account", "publishing", "formatting", "typesetting", "markdown to html", "cover image", "draft", "公众号", "排版", "微信排版", "发布"],
   "compatibility": "Claude Code, Codex (needs config.json with WeChat AppID/Secret)",
   "install_path": "hkr-render/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -137,7 +137,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["md2view", "markdown", "html", "visualization", "technical brief", "interactive", "presentation", "文档可视化", "技术汇报", "可探索解释", "单文件 HTML"],
   "compatibility": "Claude Code, Codex",
   "install_path": "md2view/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -153,7 +153,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["gpt-image-2", "gpt image2", "image generation", "prompt", "prompt engineering", "avatar", "sticker", "infographic", "poster", "benchmark", "生图", "提示词", "头像", "表情包", "信息图"],
   "compatibility": "Claude Code, Codex",
   "install_path": "gpt-image2-prompt-director/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -169,7 +169,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["git", "branch", "worktree", "cleanup", "tidy", "parallel tasks", "hook", "session start", "归位", "整理仓库", "清理分支", "开新任务"],
   "compatibility": "Claude Code (hook), Codex (commands)",
   "install_path": "repo-tidy/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -185,7 +185,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["hook", "测试", "PreToolUse", "SessionStart", "UserPromptSubmit", "行为测试"],
   "compatibility": "Claude Code",
   "install_path": "hook-test-kit/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -201,7 +201,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["model guard", "fable", "astra", "rate limit", "quota", "budget", "subagent", "PreToolUse", "statusline", "贵模型", "配额", "预算闸"],
   "compatibility": "Claude Code 2.1.301+ (plan users), Codex CLI 0.163+ (trust the hook once)",
   "install_path": "model-guard/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -217,7 +217,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["git", "multi-repo", "monorepo", "repository index", "hook", "prompt injection", "launchd", "仓库地图", "全局项目索引", "跨仓库"],
   "compatibility": "Claude Code (hook), Codex (resolve command)",
   "install_path": "repo-map/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -233,7 +233,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["harness", "harness engineering", "autonomous agent", "code review", "automation", "inspection", "workflow", "TODO", "AI 自治循环", "自动巡检修复"],
   "compatibility": "Claude Code, Codex",
   "install_path": "harness/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -249,7 +249,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["autonomous", "agent", "cron", "loop", "unattended", "project improvement", "backlog", "merge request", "flywheel", "做点什么", "自己看着办", "推进一下"],
   "compatibility": "Claude Code, Codex",
   "install_path": "do-something/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -265,7 +265,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["prompt", "claude", "audit", "CLAUDE.md", "settings", "范式"],
   "compatibility": "Claude Code, Codex",
   "install_path": "model-prompt-audit/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -281,7 +281,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["handoff", "resume", "session", "交接", "续接", "找回 session", "claude --resume", "codex resume"],
   "compatibility": "Claude Code, Codex",
   "install_path": "session-handoff/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -297,7 +297,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["code review", "ci", "github actions", "gitlab ci", "claude-code-action", "pull request", "merge request", "auto merge", "flywheel", "代码审查", "自动 review", "自动合并"],
   "compatibility": "Claude Code",
   "install_path": "ci-review/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -313,7 +313,7 @@ Machine-readable index of every skill in this repository. Agents can parse this 
   "keywords": ["git", "push", "hook", "guard", "protect main", "protect master", "PreToolUse", "分支保护", "直推拦截"],
   "compatibility": "Claude Code plugin only",
   "install_path": "git-push-guard/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -324,25 +324,25 @@ Agents can install any skill above with one of these:
 
 ```bash
 # Skills CLI (Claude Code, Codex, Cursor, Copilot, Windsurf, Gemini CLI, ...)
-npx skills add Ethan-nnn/agent-skills-zh -s <skill-name> -g
+npx skills add hanzhangzzz/agent-skills-zh -s <skill-name> -g
 
 # Claude Code plugin marketplace (hooks auto-enabled)
-/plugin marketplace add Ethan-nnn/agent-skills-zh
+/plugin marketplace add hanzhangzzz/agent-skills-zh
 /plugin install <skill-name>@agent-skills-zh
 
 # Manual copy
-git clone https://github.com/Ethan-nnn/agent-skills-zh
+git clone https://github.com/hanzhangzzz/agent-skills-zh
 cp -r agent-skills-zh/<skill-name> ~/.claude/skills/    # or ~/.codex/skills/
 ```
 
 Natural-language request an agent understands · 自然语言安装请求：
 
 ```text
-请从 https://github.com/Ethan-nnn/agent-skills-zh 安装 doc-reader skill
+请从 https://github.com/hanzhangzzz/agent-skills-zh 安装 doc-reader skill
 ```
 
 ```text
-Install the "hkr-render" skill from https://github.com/Ethan-nnn/agent-skills-zh
+Install the "hkr-render" skill from https://github.com/hanzhangzzz/agent-skills-zh
 ```
 
 ### scanned-book-ocr
@@ -364,7 +364,7 @@ Install the "hkr-render" skill from https://github.com/Ethan-nnn/agent-skills-zh
   ],
   "compatibility": "Claude Code, Codex; Apple Silicon macOS, Python 3.12+, pdftoppm",
   "install_path": "scanned-book-ocr/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -392,7 +392,7 @@ Install the "hkr-render" skill from https://github.com/Ethan-nnn/agent-skills-zh
   ],
   "compatibility": "Claude Code, Codex; needs pdftotext, Chrome/Chromium, node, Python 3",
   "install_path": "pdf-triptych/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -408,7 +408,7 @@ Install the "hkr-render" skill from https://github.com/Ethan-nnn/agent-skills-zh
   "keywords": ["m4a", "mp3", "ffmpeg", "launchd", "音频转换", "微信音频", "自动转码", "网盘同步"],
   "compatibility": "Claude Code, Codex, OpenClaw (macOS)",
   "install_path": "audio-inbox/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -424,7 +424,7 @@ Install the "hkr-render" skill from https://github.com/Ethan-nnn/agent-skills-zh
   "keywords": ["readme", "open source", "documentation", "quickstart", "开源", "项目首页", "渐进式披露"],
   "compatibility": "Claude Code, Codex",
   "install_path": "readme-craft/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```
@@ -448,7 +448,7 @@ Install the "hkr-render" skill from https://github.com/Ethan-nnn/agent-skills-zh
   ],
   "compatibility": "Claude Code, Codex",
   "install_path": "launch-video/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```

@@ -1,6 +1,6 @@
 # agent-skills-zh — AI 开发指南
 
-本仓库（GitHub: Ethan-nnn/agent-skills-zh，原名 my-skill）是一个面向中文开发者的 Agent Skills 集合。任何 AI Agent 都可以为它贡献新的 skills。
+本仓库（GitHub: hanzhangzzz/agent-skills-zh，原名 my-skill）是一个面向中文开发者的 Agent Skills 集合。任何 AI Agent 都可以为它贡献新的 skills。
 
 本文件是项目指令的唯一事实源。`CLAUDE.md` 使用普通文件中的 `@AGENTS.md` 导入，兼容禁用符号链接的 Git 检出；项目规则统一修改本文件。
 
@@ -133,7 +133,7 @@ bash .github/scripts/run_behavior_tests.sh
   "keywords": ["keyword1", "keyword2"],
   "compatibility": "Claude Code",
   "install_path": "<skill-name>/",
-  "repo": "https://github.com/Ethan-nnn/agent-skills-zh",
+  "repo": "https://github.com/hanzhangzzz/agent-skills-zh",
   "license": "MIT"
 }
 ```

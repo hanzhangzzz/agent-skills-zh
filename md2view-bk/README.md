@@ -14,14 +14,14 @@
 
 ![真实浏览器中的发布复盘案例：左侧原文，右侧证据对照](examples/release-evidence/preview.png)
 
-[原始 Markdown](examples/release-evidence/input.md) · [完整提示词](examples/release-evidence/prompt.txt) · [下载离线阅读器](https://raw.githubusercontent.com/Ethan-nnn/agent-skills-zh/main/md2view/examples/release-evidence/reader.html)
+[原始 Markdown](examples/release-evidence/input.md) · [完整提示词](examples/release-evidence/prompt.txt) · [下载离线阅读器](https://raw.githubusercontent.com/hanzhangzzz/agent-skills-zh/main/md2view/examples/release-evidence/reader.html)
 
 将阅读器保存为 `reader.html` 后用浏览器打开。点击右侧“用户可安装”会定位对应原文；点击左侧段落会定位右侧视图。顶部可切换原文、双栏和信息重组模式。HTML 无需服务器或账号；GitHub 文件预览不会执行交互。
 
 只安装这一项技能：
 
 ```bash
-npx skills add Ethan-nnn/agent-skills-zh --skill md2view
+npx skills add hanzhangzzz/agent-skills-zh --skill md2view
 ```
 
 把案例原文和完整提示词交给已安装技能的 Agent，可重新生成自己的版本；模型的布局和措辞可能不同。若要复现仓库中这份成品，在仓库根目录运行：
@@ -75,7 +75,7 @@ python3 scripts/build_reader.py blocks.json right-pane.html reader.html  # 5. �
 ## 安装
 
 ```bash
-git clone https://github.com/Ethan-nnn/agent-skills-zh.git
+git clone https://github.com/hanzhangzzz/agent-skills-zh.git
 mkdir -p ~/.claude/skills/md2view
 cp -R agent-skills-zh/md2view/. ~/.claude/skills/md2view/
 test -f ~/.claude/skills/md2view/SKILL.md
